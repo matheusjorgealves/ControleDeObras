@@ -11,7 +11,7 @@ create table obras (
 create table fornecedores (
 	id int auto_increment primary key,
     nome varchar(100) not null,
-    cnpj varchar(20) not null,
+    cnpj varchar(20) not null unique,
     telefone varchar(20) not null
 );
 
@@ -21,7 +21,7 @@ create table despesas (
     fornecedor_id int,
     data date not null,
     valor decimal(10,2) not null check(valor > 0),
-    categoria enum('material', 'mao de obra', 'servico'),
+    categoria enum('material', 'mao de obra', 'servico') not null,
     foreign key (obra_id) references obras(id) on delete restrict on update cascade,
     foreign key (fornecedor_id) references fornecedores(id) on delete restrict on update cascade
 );
